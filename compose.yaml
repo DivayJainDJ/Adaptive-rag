@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    environment:
+      ADAPTIVE_RAG_DATA_DIR: /data
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - knowledgeops_data:/data
+      - embedding_cache:/cache
+    command: ["python", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--no-access-log", "--port", "8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+  web:
+    image: nginx:1.28-alpine
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+volumes:
+  knowledgeops_data:
+  embedding_cache:

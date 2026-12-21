@@ -1,0 +1,5 @@
+SLA Escalation Policy
+
+For a confirmed SLA breach, notify the on-call manager within 30 minutes.
+
+The SLA Escalation Policy applies to Orion Vendor.

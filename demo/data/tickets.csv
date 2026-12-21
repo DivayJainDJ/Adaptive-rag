@@ -1,0 +1,7 @@
+ticket_id,team,status,elapsed_minutes,credit
+T-101,Payments,breached,51,0.10
+T-102,Payments,breached,78,0.20
+T-103,Payments,met,24,0.00
+T-104,Payments,breached,66,0.30
+T-105,Billing,breached,114,0.40
+T-106,Billing,met,22,

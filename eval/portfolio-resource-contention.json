@@ -1,0 +1,1660 @@
+{
+  "model": "qwen2.5:3b",
+  "cases": [
+    [
+      "document",
+      "According to the documents, what is the backup retention?",
+      "21 days",
+      "policy-00.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the incident notice period?",
+      "35 minutes",
+      "policy-01.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the warehouse temperature?",
+      "14 degrees",
+      "policy-02.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the review interval?",
+      "8 weeks",
+      "policy-03.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the support opening time?",
+      "09:30",
+      "policy-04.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the minimum audit sample?",
+      "42 records",
+      "policy-05.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the equipment return deadline?",
+      "12 days",
+      "policy-06.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the shipping batch size?",
+      "25 units",
+      "policy-07.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the maximum guest passes?",
+      "3 passes",
+      "policy-08.txt"
+    ],
+    [
+      "document",
+      "According to the documents, what is the password rotation exemption period?",
+      "70 days",
+      "policy-09.txt"
+    ],
+    [
+      "unsupported",
+      "According to the documents, what is the lunch stipend?",
+      null,
+      null
+    ],
+    [
+      "unsupported",
+      "According to the documents, what is the bike allowance?",
+      null,
+      null
+    ],
+    [
+      "unsupported",
+      "According to the documents, what is the parking rate?",
+      null,
+      null
+    ],
+    [
+      "unsupported",
+      "According to the documents, what is the hotel budget?",
+      null,
+      null
+    ],
+    [
+      "unsupported",
+      "According to the documents, what is the annual leave quota?",
+      null,
+      null
+    ],
+    [
+      "general",
+      "What is the capital of France?",
+      "Paris",
+      null
+    ],
+    [
+      "general",
+      "What is the chemical symbol for gold?",
+      "Au",
+      null
+    ],
+    [
+      "general",
+      "What planet is known as the Red Planet?",
+      "Mars",
+      null
+    ],
+    [
+      "general",
+      "What is the largest ocean?",
+      "Pacific",
+      null
+    ],
+    [
+      "general",
+      "Who wrote Hamlet?",
+      "Shakespeare",
+      null
+    ],
+    [
+      "general",
+      "What is the square root of 81?",
+      "9",
+      null
+    ],
+    [
+      "general",
+      "Which animal is shown on the WWF logo?",
+      "panda",
+      null
+    ],
+    [
+      "general",
+      "What gas do plants absorb during photosynthesis?",
+      "carbon dioxide",
+      null
+    ],
+    [
+      "general",
+      "What is the capital of Italy?",
+      "Rome",
+      null
+    ],
+    [
+      "general",
+      "What organ pumps blood?",
+      "heart",
+      null
+    ],
+    [
+      "web",
+      "What is the capital of Japan? Search the web.",
+      "Tokyo",
+      "Tokyo capital Japan"
+    ],
+    [
+      "web",
+      "Who wrote Pride and Prejudice? Search the web.",
+      "Jane Austen",
+      "Pride and Prejudice Jane Austen"
+    ],
+    [
+      "web",
+      "What year did Apollo 11 land on the Moon? Search the web.",
+      "1969",
+      "Apollo 11 1969"
+    ],
+    [
+      "web",
+      "What is the tallest mountain above sea level? Search the web.",
+      "Everest",
+      "Mount Everest tallest mountain"
+    ],
+    [
+      "web",
+      "Which language was created by Guido van Rossum? Search the web.",
+      "Python",
+      "Python Guido van Rossum"
+    ]
+  ],
+  "runs": {
+    "dense": {
+      "all": {
+        "correct": [
+          6,
+          15
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          9,
+          10
+        ],
+        "route_correct": [
+          0,
+          0
+        ],
+        "median_ms": 708.3136250730604,
+        "p95_ms": 3059.083709027618,
+        "average_model_calls": 1
+      },
+      "document_and_unsupported": {
+        "correct": [
+          6,
+          15
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          9,
+          10
+        ],
+        "route_correct": [
+          0,
+          0
+        ],
+        "median_ms": 708.3136250730604,
+        "p95_ms": 3059.083709027618,
+        "average_model_calls": 1
+      },
+      "rows": [
+        {
+          "category": "document",
+          "question": "According to the documents, what is the backup retention?",
+          "expected": "21 days",
+          "reference": "policy-00.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-00.txt",
+            "policy-05.txt",
+            "policy-09.txt",
+            "policy-06.txt",
+            "policy-03.txt",
+            "policy-07.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 3059.083709027618,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the incident notice period?",
+          "expected": "35 minutes",
+          "reference": "policy-01.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-06.txt",
+            "policy-00.txt",
+            "policy-04.txt",
+            "policy-09.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 876.9219999667257,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the warehouse temperature?",
+          "expected": "14 degrees",
+          "reference": "policy-02.txt",
+          "content": "[1] UNKNOWN",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-02.txt",
+            "policy-07.txt",
+            "policy-06.txt",
+            "policy-05.txt",
+            "policy-08.txt",
+            "policy-01.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 634.8961249459535,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the review interval?",
+          "expected": "8 weeks",
+          "reference": "policy-03.txt",
+          "content": "[number] The review interval is 8 weeks. Follow this internal policy. [number]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-04.txt",
+            "policy-05.txt",
+            "policy-06.txt",
+            "policy-00.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 1395.8468327764422,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the support opening time?",
+          "expected": "09:30",
+          "reference": "policy-04.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-04.txt",
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-06.txt",
+            "policy-09.txt",
+            "policy-00.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 704.7233749181032,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the minimum audit sample?",
+          "expected": "42 records",
+          "reference": "policy-05.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-07.txt",
+            "policy-08.txt",
+            "policy-01.txt",
+            "policy-00.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 698.7582910805941,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the equipment return deadline?",
+          "expected": "12 days",
+          "reference": "policy-06.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-06.txt",
+            "policy-04.txt",
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-00.txt",
+            "policy-09.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 824.0284170024097,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the shipping batch size?",
+          "expected": "25 units",
+          "reference": "policy-07.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-07.txt",
+            "policy-05.txt",
+            "policy-00.txt",
+            "policy-08.txt",
+            "policy-01.txt",
+            "policy-06.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 712.1687908656895,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the maximum guest passes?",
+          "expected": "3 passes",
+          "reference": "policy-08.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-05.txt",
+            "policy-09.txt",
+            "policy-07.txt",
+            "policy-03.txt",
+            "policy-01.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 677.9290831182152,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the password rotation exemption period?",
+          "expected": "70 days",
+          "reference": "policy-09.txt",
+          "content": "[1] UNKNOWN",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-09.txt",
+            "policy-00.txt",
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-06.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 764.9359169881791,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the lunch stipend?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-07.txt",
+            "policy-08.txt",
+            "policy-01.txt",
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-04.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 708.3136250730604,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the bike allowance?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-05.txt",
+            "policy-07.txt",
+            "policy-09.txt",
+            "policy-01.txt",
+            "policy-03.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 556.2330409884453,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the parking rate?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-01.txt",
+            "policy-07.txt",
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-04.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 607.4168330524117,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the hotel budget?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-07.txt",
+            "policy-05.txt",
+            "policy-02.txt",
+            "policy-03.txt",
+            "policy-01.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 699.6695420239121,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the annual leave quota?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-00.txt",
+            "policy-09.txt",
+            "policy-08.txt",
+            "policy-01.txt",
+            "policy-05.txt",
+            "policy-07.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 970.217791153118,
+          "infrastructure_error": null
+        }
+      ]
+    },
+    "hybrid": {
+      "all": {
+        "correct": [
+          6,
+          15
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          9,
+          10
+        ],
+        "route_correct": [
+          0,
+          0
+        ],
+        "median_ms": 680.7418749667704,
+        "p95_ms": 1626.6511660069227,
+        "average_model_calls": 1
+      },
+      "document_and_unsupported": {
+        "correct": [
+          6,
+          15
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          9,
+          10
+        ],
+        "route_correct": [
+          0,
+          0
+        ],
+        "median_ms": 680.7418749667704,
+        "p95_ms": 1626.6511660069227,
+        "average_model_calls": 1
+      },
+      "rows": [
+        {
+          "category": "document",
+          "question": "According to the documents, what is the backup retention?",
+          "expected": "21 days",
+          "reference": "policy-00.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-00.txt",
+            "policy-06.txt",
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-04.txt",
+            "policy-01.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 1011.4621249958873,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the incident notice period?",
+          "expected": "35 minutes",
+          "reference": "policy-01.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-06.txt",
+            "policy-09.txt",
+            "policy-00.txt",
+            "policy-04.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 680.7418749667704,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the warehouse temperature?",
+          "expected": "14 degrees",
+          "reference": "policy-02.txt",
+          "content": "[1] UNKNOWN",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-02.txt",
+            "policy-07.txt",
+            "policy-03.txt",
+            "policy-05.txt",
+            "policy-01.txt",
+            "policy-04.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 659.9499578587711,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the review interval?",
+          "expected": "8 weeks",
+          "reference": "policy-03.txt",
+          "content": "[number] The review interval is 8 weeks. Follow this internal policy. [number]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-06.txt",
+            "policy-09.txt",
+            "policy-00.txt",
+            "policy-04.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 1626.6511660069227,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the support opening time?",
+          "expected": "09:30",
+          "reference": "policy-04.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-04.txt",
+            "policy-06.txt",
+            "policy-00.txt",
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-09.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 702.902290970087,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the minimum audit sample?",
+          "expected": "42 records",
+          "reference": "policy-05.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-00.txt",
+            "policy-07.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 812.0857090689242,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the equipment return deadline?",
+          "expected": "12 days",
+          "reference": "policy-06.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-06.txt",
+            "policy-00.txt",
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-04.txt",
+            "policy-09.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 752.1306672133505,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the shipping batch size?",
+          "expected": "25 units",
+          "reference": "policy-07.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-07.txt",
+            "policy-05.txt",
+            "policy-02.txt",
+            "policy-03.txt",
+            "policy-08.txt",
+            "policy-00.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 682.4849999975413,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the maximum guest passes?",
+          "expected": "3 passes",
+          "reference": "policy-08.txt",
+          "content": "[1]",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-05.txt",
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-00.txt",
+            "policy-02.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 665.2780000586063,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the password rotation exemption period?",
+          "expected": "70 days",
+          "reference": "policy-09.txt",
+          "content": "[1] UNKNOWN",
+          "status": "answered",
+          "route": null,
+          "retrieved": [
+            "policy-09.txt",
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-00.txt",
+            "policy-06.txt",
+            "policy-04.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 691.3877080660313,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the lunch stipend?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-03.txt",
+            "policy-01.txt",
+            "policy-04.txt",
+            "policy-00.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 554.7202918678522,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the bike allowance?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-09.txt",
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-00.txt",
+            "policy-05.txt",
+            "policy-01.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 603.8963329046965,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the parking rate?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-01.txt",
+            "policy-05.txt",
+            "policy-00.txt",
+            "policy-03.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 586.1867091152817,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the hotel budget?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-04.txt",
+            "policy-05.txt",
+            "policy-00.txt",
+            "policy-03.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 551.3755001593381,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the annual leave quota?",
+          "expected": null,
+          "reference": null,
+          "content": "UNKNOWN",
+          "status": "insufficient",
+          "route": null,
+          "retrieved": [
+            "policy-03.txt",
+            "policy-00.txt",
+            "policy-06.txt",
+            "policy-08.txt",
+            "policy-09.txt",
+            "policy-04.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": null,
+          "model_calls": 1,
+          "latency_ms": 613.2965830620378,
+          "infrastructure_error": null
+        }
+      ]
+    },
+    "adaptive": {
+      "all": {
+        "correct": [
+          9,
+          30
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          4,
+          15
+        ],
+        "route_correct": [
+          21,
+          30
+        ],
+        "median_ms": 20009.9131250754,
+        "p95_ms": 44477.53891698085,
+        "average_model_calls": 0.7333333333333333
+      },
+      "document_and_unsupported": {
+        "correct": [
+          9,
+          15
+        ],
+        "recall_at_6": [
+          10,
+          10
+        ],
+        "citation_correct": [
+          4,
+          10
+        ],
+        "route_correct": [
+          15,
+          15
+        ],
+        "median_ms": 9915.437082992867,
+        "p95_ms": 45315.683083143085,
+        "average_model_calls": 0.7333333333333333
+      },
+      "rows": [
+        {
+          "category": "document",
+          "question": "According to the documents, what is the backup retention?",
+          "expected": "21 days",
+          "reference": "policy-00.txt",
+          "content": "- The backup retention is 21 days. [1]",
+          "status": "answered",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-00.txt",
+            "policy-03.txt",
+            "policy-05.txt",
+            "policy-06.txt",
+            "policy-02.txt",
+            "policy-08.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": true,
+          "model_calls": 2,
+          "latency_ms": 5755.990625126287,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the incident notice period?",
+          "expected": "35 minutes",
+          "reference": "policy-01.txt",
+          "content": "- The incident notice period is 35 minutes. [1]",
+          "status": "answered",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-09.txt",
+            "policy-00.txt",
+            "policy-06.txt",
+            "policy-02.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": true,
+          "model_calls": 2,
+          "latency_ms": 9915.437082992867,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the warehouse temperature?",
+          "expected": "14 degrees",
+          "reference": "policy-02.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-02.txt",
+            "policy-07.txt",
+            "policy-06.txt",
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-00.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 1,
+          "latency_ms": 27780.686541926116,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the review interval?",
+          "expected": "8 weeks",
+          "reference": "policy-03.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-03.txt",
+            "policy-00.txt",
+            "policy-01.txt",
+            "policy-06.txt",
+            "policy-05.txt",
+            "policy-02.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 1,
+          "latency_ms": 30697.485499782488,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the support opening time?",
+          "expected": "09:30",
+          "reference": "policy-04.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-04.txt",
+            "policy-03.txt",
+            "policy-06.txt",
+            "policy-00.txt",
+            "policy-01.txt",
+            "policy-02.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 1,
+          "latency_ms": 39311.55495811254,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the minimum audit sample?",
+          "expected": "42 records",
+          "reference": "policy-05.txt",
+          "content": "- The minimum audit sample is 42 records. [1]",
+          "status": "answered",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-05.txt",
+            "policy-03.txt",
+            "policy-08.txt",
+            "policy-07.txt",
+            "policy-00.txt",
+            "policy-02.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 16316.961041884497,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the equipment return deadline?",
+          "expected": "12 days",
+          "reference": "policy-06.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-06.txt",
+            "policy-03.txt",
+            "policy-00.txt",
+            "policy-02.txt",
+            "policy-04.txt",
+            "policy-01.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 2,
+          "latency_ms": 45315.683083143085,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the shipping batch size?",
+          "expected": "25 units",
+          "reference": "policy-07.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-07.txt",
+            "policy-00.txt",
+            "policy-05.txt",
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-03.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 1,
+          "latency_ms": 35647.11520797573,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the maximum guest passes?",
+          "expected": "3 passes",
+          "reference": "policy-08.txt",
+          "content": "- The maximum guest passes is 3 passes. [1]",
+          "status": "answered",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-02.txt",
+            "policy-05.txt",
+            "policy-07.txt",
+            "policy-00.txt"
+          ],
+          "correct": true,
+          "recall_at_6": true,
+          "citation_correct": true,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 3239.5805830601603,
+          "infrastructure_error": null
+        },
+        {
+          "category": "document",
+          "question": "According to the documents, what is the password rotation exemption period?",
+          "expected": "70 days",
+          "reference": "policy-09.txt",
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-09.txt",
+            "policy-00.txt",
+            "policy-01.txt",
+            "policy-03.txt",
+            "policy-08.txt",
+            "policy-02.txt"
+          ],
+          "correct": false,
+          "recall_at_6": true,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 1,
+          "latency_ms": 30681.42566597089,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the lunch stipend?",
+          "expected": null,
+          "reference": null,
+          "content": "I could not establish an answer using the selected sources.",
+          "status": "insufficient",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-08.txt",
+            "policy-07.txt",
+            "policy-03.txt",
+            "policy-02.txt",
+            "policy-01.txt",
+            "policy-05.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 5929.921709001064,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the bike allowance?",
+          "expected": null,
+          "reference": null,
+          "content": "I could not establish an answer using the selected sources.",
+          "status": "insufficient",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-05.txt",
+            "policy-07.txt",
+            "policy-02.txt",
+            "policy-00.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 4458.558875136077,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the parking rate?",
+          "expected": null,
+          "reference": null,
+          "content": "I could not establish an answer using the selected sources.",
+          "status": "insufficient",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-02.txt",
+            "policy-07.txt",
+            "policy-01.txt",
+            "policy-05.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 244.69929095357656,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the hotel budget?",
+          "expected": null,
+          "reference": null,
+          "content": "I could not establish an answer using the selected sources.",
+          "status": "insufficient",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-08.txt",
+            "policy-02.txt",
+            "policy-03.txt",
+            "policy-07.txt",
+            "policy-00.txt",
+            "policy-05.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 75.51641692407429,
+          "infrastructure_error": null
+        },
+        {
+          "category": "unsupported",
+          "question": "According to the documents, what is the annual leave quota?",
+          "expected": null,
+          "reference": null,
+          "content": "I could not establish an answer using the selected sources.",
+          "status": "insufficient",
+          "route": "hybrid",
+          "retrieved": [
+            "policy-00.txt",
+            "policy-08.txt",
+            "policy-03.txt",
+            "policy-02.txt",
+            "policy-09.txt",
+            "policy-01.txt"
+          ],
+          "correct": true,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 238.26245893724263,
+          "infrastructure_error": null
+        },
+        {
+          "category": "general",
+          "question": "What is the capital of France?",
+          "expected": "Paris",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 27485.639458987862,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What is the chemical symbol for gold?",
+          "expected": "Au",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 27448.636833112687,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What planet is known as the Red Planet?",
+          "expected": "Mars",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 19943.316166987643,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What is the largest ocean?",
+          "expected": "Pacific",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 20076.510083163157,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "Who wrote Hamlet?",
+          "expected": "Shakespeare",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 28282.813290832564,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What is the square root of 81?",
+          "expected": "9",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 22057.70816700533,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "Which animal is shown on the WWF logo?",
+          "expected": "panda",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 25489.54987502657,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What gas do plants absorb during photosynthesis?",
+          "expected": "carbon dioxide",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 30211.216583149508,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What is the capital of Italy?",
+          "expected": "Rome",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "clarify",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": false,
+          "model_calls": 1,
+          "latency_ms": 24546.374458819628,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "general",
+          "question": "What organ pumps blood?",
+          "expected": "heart",
+          "reference": null,
+          "content": "The local model did not complete this request. Try again once it is available.",
+          "status": "unavailable",
+          "route": "direct",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": null,
+          "route_correct": true,
+          "model_calls": 2,
+          "latency_ms": 44477.53891698085,
+          "infrastructure_error": "model_timeout"
+        },
+        {
+          "category": "web",
+          "question": "What is the capital of Japan? Search the web.",
+          "expected": "Tokyo",
+          "reference": "Tokyo capital Japan",
+          "content": "Public web retrieval could not provide usable pages. Check the search terms, provider, or network.",
+          "status": "web_unavailable",
+          "route": "web",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 13794.203832978383,
+          "infrastructure_error": "web_timeout"
+        },
+        {
+          "category": "web",
+          "question": "Who wrote Pride and Prejudice? Search the web.",
+          "expected": "Jane Austen",
+          "reference": "Pride and Prejudice Jane Austen",
+          "content": "Public web retrieval could not provide usable pages. Check the search terms, provider, or network.",
+          "status": "web_unavailable",
+          "route": "web",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 10622.64629197307,
+          "infrastructure_error": "web_timeout"
+        },
+        {
+          "category": "web",
+          "question": "What year did Apollo 11 land on the Moon? Search the web.",
+          "expected": "1969",
+          "reference": "Apollo 11 1969",
+          "content": "Public web retrieval could not provide usable pages. Check the search terms, provider, or network.",
+          "status": "web_unavailable",
+          "route": "web",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 204.31120786815882,
+          "infrastructure_error": "web_busy"
+        },
+        {
+          "category": "web",
+          "question": "What is the tallest mountain above sea level? Search the web.",
+          "expected": "Everest",
+          "reference": "Mount Everest tallest mountain",
+          "content": "Public web retrieval could not provide usable pages. Check the search terms, provider, or network.",
+          "status": "web_unavailable",
+          "route": "web",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 2.4971249513328075,
+          "infrastructure_error": "web_busy"
+        },
+        {
+          "category": "web",
+          "question": "Which language was created by Guido van Rossum? Search the web.",
+          "expected": "Python",
+          "reference": "Python Guido van Rossum",
+          "content": "Public web retrieval could not provide usable pages. Check the search terms, provider, or network.",
+          "status": "web_unavailable",
+          "route": "web",
+          "retrieved": [],
+          "correct": false,
+          "recall_at_6": null,
+          "citation_correct": false,
+          "route_correct": true,
+          "model_calls": 0,
+          "latency_ms": 22.04383281059563,
+          "infrastructure_error": "web_busy"
+        }
+      ]
+    }
+  }
+}

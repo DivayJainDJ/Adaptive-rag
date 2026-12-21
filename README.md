@@ -1,220 +1,149 @@
-# Adaptive RAG
+# KnowledgeOps
 
-An intelligent Retrieval-Augmented Generation system that dynamically routes queries to indexed documents, general knowledge, or live web search using a LangGraph-powered agentic pipeline.
+## Problem
 
-**[Live Demo](http://localhost:8501)** | **[API Docs](http://localhost:8000/docs)**
+When answers are scattered across private documents, manual searching is slow and a general chat model can give a confident answer without a traceable source.
 
----
+## Solution
 
-## What It Does
+KnowledgeOps is a local-first Adaptive RAG assistant. Upload private documents, ask questions in a persistent conversation, and open the sources behind an answer. General questions can go directly to the local model. Web searches are opt-in and use the public search terms you supply.
 
-Upload documents (PDF/TXT), then ask questions. The system automatically decides the best way to answer:
-
-- **Index** — retrieves from your uploaded documents via vector search
-- **General** — answers from the LLM's built-in knowledge
-- **Search** — fetches real-time results from the web via Tavily
-
-The pipeline includes query rewriting, relevance grading, and answer verification to ensure accurate responses.
-
----
+- **Chat** with Automatic, Documents, and Web source modes. Expand the retrieval details to inspect routing and evidence.
+- **Documents** with authorized batch upload, background indexing, search, previews, deletion, and configurable chunking. Supported formats are PDF, TXT, Markdown, DOCX, CSV, and XLSX.
+- **Settings** with the configured local model and theme. Inference uses Ollama with Qwen 2.5 3B by default.
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    UI["React chat and document library"] --> API["FastAPI authentication and authorization"]
+    API --> DB["SQLite documents, jobs and conversations"]
+    API --> Upload["Parse and chunk documents"]
+    Upload --> Index["Workspace FAISS index and BM25 corpus"]
+    API --> Route{"LangGraph query classification"}
+    Route -->|General| Direct["Local model answer"]
+    Route -->|Web, with consent| Search["Search and rank public passages"]
+    Route -->|Documents| Retrieve["Dense + BM25 → RRF → optional cross-encoder reranking"]
+    Index --> Retrieve
+    Retrieve --> Grade{"Sufficient evidence?"}
+    Grade -->|Bounded retry| Rewrite["Rewrite query"]
+    Rewrite --> Retrieve
+    Grade -->|Yes| Draft["Generate from evidence"]
+    Search --> Draft
+    Grade -->|No| Abstain["Insufficient-evidence response"]
+    Draft --> Verify["Verify claims and citations"]
+    Verify --> UI
+    Abstain --> UI
+    Direct --> UI
 ```
-User Query
-    ↓
-Query Classifier (LLM)
-    ↓
-┌────────────┬──────────────┬──────────────┐
-│  Index     │   General    │   Web Search │
-│  (FAISS)   │   (LLM)     │   (Tavily)   │
-└─────┬──────┴──────┬───────┴──────┬───────┘
-      ↓             ↓              ↓
-  Relevance     Direct        Relevance
-   Grading       Answer       Grading
-      ↓                          ↓
-  Rewrite Query              Generate Answer
-  (if not relevant)              ↓
-      ↓                      Final Response
-  Retrieve Again
-```
 
-**Key Components:**
-- **LangGraph** — orchestrates the multi-step agentic workflow
-- **ReAct Agent** — handles document retrieval with reasoning
-- **FAISS / Qdrant** — vector storage for document embeddings
-- **MongoDB** — persistent chat history and session management
-- **FastAPI** — REST API backend
-- **Streamlit** — interactive web UI
+React, TypeScript and Vite provide the interface. FastAPI enforces user scope before accessing the SQLite catalog and private document indexes. LangGraph runs the retrieval and answer workflow. Reciprocal rank fusion (RRF) combines semantic and keyword rankings before cross-encoder reranking when the route calls for it. An optional deterministic table lookup handles clearly supported structured values.
 
----
-
-## Tech Stack
+## Technology stack
 
 | Layer | Technology |
-|-------|-----------|
-| LLM | Groq (LLaMA 3) |
-| Framework | LangChain, LangGraph |
-| Embeddings | HuggingFace (all-MiniLM-L6-v2) |
-| Vector DB | FAISS (local), Qdrant (production) |
-| Backend | FastAPI, Uvicorn |
-| Frontend | Streamlit |
-| Database | MongoDB (Motor async driver) |
-| Web Search | Tavily API |
-| Validation | Pydantic |
-
----
-
-## Project Structure
-
-```
-Adaptive-Rag/
-├── src/
-│   ├── main.py                  # FastAPI entry point
-│   ├── api/routes.py            # API endpoints
-│   ├── config/prompts.yaml      # LLM prompt templates
-│   ├── core/config.py           # Environment settings
-│   ├── db/mongo_client.py       # MongoDB client
-│   ├── llms/groq.py             # LLM initialization
-│   ├── memory/                  # Chat history (MongoDB + in-memory)
-│   ├── models/                  # Pydantic schemas
-│   ├── rag/
-│   │   ├── graph_builder.py     # LangGraph workflow
-│   │   ├── nodes.py             # Graph node implementations
-│   │   ├── retriever_setup.py   # Vector store setup
-│   │   ├── document_upload.py   # Document processing
-│   │   └── reAct_agent.py       # ReAct agent
-│   └── tools/
-│       ├── common_tools.py      # Utility functions
-│       └── graph_tools.py       # Routing logic
-├── streamlit_app/
-│   ├── home.py                  # Main UI page
-│   ├── pages/chat.py            # Chat interface
-│   └── utils/api_client.py      # Backend API client
-└── requirements.txt
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.9+
-- MongoDB (local or cloud)
-- API keys: Groq, Tavily (optional)
-
-### Installation
-
-```bash
-git clone https://github.com/DivayJainDJ/Adaptive-Rag.git
-cd Adaptive-Rag
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Environment Setup
-
-Create a `.env` file:
-
-```env
-GROQ_API_KEY=your_groq_key
-TAVILY_API_KEY=your_tavily_key
-MONGODB_URL=mongodb://localhost:27017
-```
-
-### Run
-
-**Backend** (Terminal 1):
-```bash
-python -m uvicorn src.main:app --reload --port 8000
-```
-
-**Frontend** (Terminal 2):
-```bash
-streamlit run streamlit_app/home.py
-```
-
-Open http://localhost:8501 to use the app.
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/rag/query` | Send a question and get a RAG response |
-| `POST` | `/rag/documents/upload` | Upload a document for indexing |
-| `GET` | `/` | Health check |
-
-**Query example:**
-```json
-POST /rag/query
-{
-  "query": "What are the key findings in the report?",
-  "session_id": "user_123"
-}
-```
-
-**Upload example:**
-```bash
-curl -X POST http://localhost:8000/rag/documents/upload \
-  -H "X-Description: Research paper on AI safety" \
-  -F "file=@paper.pdf"
-```
-
----
-
-## How It Works
-
-1. **Upload** — Documents are chunked (1000 chars, 150 overlap), embedded with HuggingFace, and stored in FAISS
-2. **Classify** — The LLM classifies each query as index/general/search
-3. **Retrieve** — For index queries, a ReAct agent searches the vector store
-4. **Grade** — Retrieved documents are scored for relevance
-5. **Rewrite** — If relevance is low, the query is rewritten and re-retrieved
-6. **Generate** — The final answer is synthesized from the best context
-
----
-
-## Evaluation: does routing help?
-
-20 questions (10 answerable only from an indexed handbook, 6 general
-knowledge, 4 needing live search) are run twice: once through the real graph
-with LLM query classification, and once through the same graph with
-classification removed (`compile_graph(force_route="index")`, so every question
-is answered from the vector index). A keyword check decides whether each
-answer actually contains the expected fact.
-
-```bash
-python run_eval.py          # writes eval/routing_results.json
-```
-
-| Arm | Relevant answers |
 |---|---|
-| With adaptive routing | **20 / 20 (100%)** |
-| Without routing (index only) | 10 / 20 (50%) |
+| Interface | React, TypeScript, Vite, Tailwind CSS, TanStack Query |
+| API and storage | FastAPI, SQLite |
+| Retrieval | FAISS, BM25, reciprocal rank fusion, FastEmbed cross-encoder |
+| Workflow and inference | LangGraph, Ollama, Qwen 2.5 3B |
+| Packaging | Docker Compose, Nginx |
 
-Without routing, every non-handbook question gets "I do not have that
-information" — the index route never reaches the model's own knowledge or the
-web. The last run used `qwen/qwen3.8-27b` because the account's daily token
-budget for `openai/gpt-oss-20b` was exhausted; both arms used the same model,
-so the comparison holds. See [`eval/README.md`](eval/README.md) for the
-protocol, the questions, and the per-question answers in
-[`eval/routing_results.json`](eval/routing_results.json).
+## Screenshots
 
-Limitations: relevance is a substring check, not an LLM judge, and the run made
-live Tavily searches, so search-question answers vary between runs.
+Captured in Chrome using the bundled demo documents in a disposable workspace.
 
----
+![Chat with a cited answer and evidence inspector](docs/release/chat-desktop.png)
 
-## Author
+![Document library with a table preview](docs/release/documents-desktop.png)
 
-**Divay Jain**
-- GitHub: [DivayJainDJ](https://github.com/DivayJainDJ)
+[Settings](docs/release/settings-desktop.png) · [Login](docs/release/login-desktop.png) · [Registration](docs/release/registration-desktop.png)
 
----
+Mobile [Chat](docs/release/chat-mobile.png) · [Documents](docs/release/documents-mobile.png) · [Settings](docs/release/settings-mobile.png) · [Login](docs/release/login-mobile.png) · [Registration](docs/release/registration-mobile.png)
 
-## License
+## Run locally
 
-MIT
+Install Python 3.13, Node.js 22, and Ollama. Start Ollama, then run from the repository root:
+
+```sh
+ollama pull qwen2.5:3b
+python3.13 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+npm --prefix frontend ci
+./scripts/run-react.sh
+```
+
+Open [KnowledgeOps](http://127.0.0.1:5173) and create an account. Upload files in **Documents**, wait for indexing, then select **Documents** in the chat composer to ask a grounded question. The first indexing or reranking request can download the free embedding and reranking weights. Set `OLLAMA_MODEL` before launch to use another installed Ollama model. Web search uses Wikipedia by default and requires network access.
+
+## Docker
+
+Docker Compose runs the API and React static site. Keep Ollama running natively on the host so the containers can reuse the installed model and the Mac can use its GPU. Build the frontend before starting the containers, and rebuild it after UI changes.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+ollama pull qwen2.5:3b
+docker compose up --build -d
+curl --fail http://127.0.0.1:8080/api/health
+```
+
+Open [the Docker-hosted application](http://127.0.0.1:8080). Named volumes hold accounts, conversations, documents, indexes and embedding caches. The Compose port is bound to localhost. The API connects to the host through `host.docker.internal:11434`. On Linux, set `OLLAMA_BASE_URL` if your host Ollama listener is on a different Docker-reachable address. Use `docker compose down` to stop the stack while keeping those volumes.
+
+A proposed [public portfolio demo setup](docs/deployment.md) and a [two-minute walkthrough](docs/demo-script.md) are also available.
+
+## Evaluation
+
+```sh
+venv/bin/python -m eval.portfolio /tmp/knowledgeops-results.json
+```
+
+The fixed suite contains 10 supported document lookups, 5 unsupported document questions, 10 general questions, and 5 web questions. The 15 document cases are paired across all three approaches. Adaptive routing is evaluated across all 30. Each supported document question has one labeled source. Recall@6 checks the first six distinct retrieved documents, answer grading checks the expected factual string or a proper abstention, and citation grading checks the supporting source and excerpt. Median and P95 include elapsed pipeline time per question and exclude indexing.
+
+### Paired document and unsupported questions
+
+On these 15 fixed tasks, Dense RAG scored **40.0% (6/15)** and Adaptive RAG scored **73.3% (11/15)**. The Adaptive run correctly abstained on **5/5** unsupported questions.
+
+| Mode | Answer correct | Recall@6 | Citation evidence | Routing | Median | P95 | Avg. model calls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense-vector RAG | 6/15 | 10/10 | 9/10 | — | 0.71 s | 3.06 s | 1.00 |
+| Hybrid + reranker | 6/15 | 10/10 | 9/10 | — | 0.68 s | 1.63 s | 1.00 |
+| Adaptive + verification | 11/15 | 10/10 | 6/10 | 15/15 | 6.29 s | 31.71 s | 0.80 |
+
+### Adaptive routing across all 30 questions
+
+| Mode | Answer correct | Recall@6 | Citation evidence | Routing | Median | P95 | Avg. model calls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Advanced checkpoint | 28/30 | 10/10 | 13/15 | 30/30 | 3.29 s | 15.71 s | 1.47 |
+| Simplified app | 22/30 | 10/10 | 8/15 | 30/30 | 8.79 s | 38.00 s | 1.30 |
+
+These runs used Qwen 2.5 3B on an Apple M2 with 8 GB of RAM. The simplified run routed 30/30 correctly and recovered 10/10 labeled documents in the first six distinct candidates. Four document requests and one general request hit the model deadline. Two of five web questions returned supported answers and three abstained. The checkpoint finished without infrastructure failures. End-to-end latency and accuracy were worse in the simplified run. With a single run per configuration, timing variance and the model failures prevent attributing that difference to the UI or API simplification. These fixtures also had no retrieval headroom at K=6, so they do not establish an accuracy benefit from hybrid retrieval alone.
+
+The citation evidence column checks whether the attached source and excerpt match the labeled fact independently of the answer text. Eight supported answers carried matching evidence in the simplified Adaptive run. For Web cases, the evaluator checks the cited excerpt and URL. The fixed public search terms often contain the expected name or year, so this portion exercises routing and grounding with supplied terms.
+
+- [Simplified results and per-question records](eval/portfolio-results.json)
+- [Advanced checkpoint results](eval/portfolio-before.json)
+- [Earlier run during host resource contention](eval/portfolio-resource-contention.json)
+
+The paired Dense and Hybrid runs completed during the first attempt. The final Adaptive column comes from a separate run of the unchanged fixture after Docker Desktop was stopped. To reproduce the checkpoint comparison, open a checkout of `knowledgeops-advanced-checkpoint`, copy `eval/portfolio.py` from this checkout into its `eval` directory, and run the benchmark with `--modes adaptive` using the same Ollama model and Python environment.
+
+## Résumé bullets
+
+- Built a LangGraph router for private documents, general knowledge, and opt-in web retrieval, matching the expected route on **30/30** labeled questions.
+- Combined FAISS and BM25 retrieval with reciprocal rank fusion and a cross-encoder reranker, retrieving the labeled document in the top six for **10/10** document lookups.
+- Added evidence verification and bounded corrective retrieval for unsupported queries, passing **11/15** paired document tasks versus **6/15** with the dense-only baseline and correctly abstaining on **5/5** unsupported tasks.
+
+## Limitations
+
+Scanned PDFs require text extraction before upload. Native PDF reading order and table layout depend on the embedded text. The small local model can miss facts, abstain with relevant evidence, or time out. The synthetic evaluation measures reproducible behavior on labeled fixtures and does not estimate production accuracy. Web results vary with provider availability and indexing.
+
+The Git branch `codex/advanced-version` and tag `knowledgeops-advanced-checkpoint` preserve the earlier application with GraphRAG, OCR, explicit tools and Evaluation Lab. To inspect it alongside the portfolio app, run `git worktree add ../knowledgeops-advanced codex/advanced-version`.
+
+## Verification
+
+With the native app running on port 5173, run `npm --prefix frontend test` using Google Chrome. The browser check covers account registration and sign-in, mobile navigation, private batch upload, cited answers, persistent chat, preview, deletion and sign-out. Run `venv/bin/python -m eval.core_check` for fixture-based ingestion and authorization checks across all six supported formats. The remaining core backend checks are listed in the [CI workflow](.github/workflows/offline-check.yml). The Compose smoke test verified the built frontend, API health, registration and logout through the proxy, and a general-knowledge answer from host Ollama.
+
+## Technical interview
+
+> I built a private document assistant that routes each question to general knowledge, local evidence, or an opt-in web search. The document route combines FAISS semantic search with BM25 keyword matching using reciprocal rank fusion, then reranks when needed. If the evidence is weak, the graph can rewrite the query and retry within a budget. The answer stage verifies claims and citations against the selected passages. I evaluated retrieval separately from routing so each number has a clear denominator.
+
+The three-path design was inspired by [Adaptive-Rag](https://github.com/dhruvsinghal09/Adaptive-Rag). KnowledgeOps uses its existing FastAPI, SQLite, FAISS, LangGraph and React implementation.

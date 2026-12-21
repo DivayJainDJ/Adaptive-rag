@@ -1,0 +1,3 @@
+Vendor register
+
+Orion Vendor operates Payments Gateway.
