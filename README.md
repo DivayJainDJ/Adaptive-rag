@@ -126,12 +126,6 @@ The citation evidence column checks whether the attached source and excerpt matc
 
 The paired Dense and Hybrid runs completed during the first attempt. The final Adaptive column comes from a separate run of the unchanged fixture after Docker Desktop was stopped. To reproduce the checkpoint comparison, open a checkout of `knowledgeops-advanced-checkpoint`, copy `eval/portfolio.py` from this checkout into its `eval` directory, and run the benchmark with `--modes adaptive` using the same Ollama model and Python environment.
 
-## Résumé bullets
-
-- Built a LangGraph router for private documents, general knowledge, and opt-in web retrieval, matching the expected route on **30/30** labeled questions.
-- Combined FAISS and BM25 retrieval with reciprocal rank fusion and a cross-encoder reranker, retrieving the labeled document in the top six for **10/10** document lookups.
-- Added evidence verification and bounded corrective retrieval for unsupported queries, passing **11/15** paired document tasks versus **6/15** with the dense-only baseline and correctly abstaining on **5/5** unsupported tasks.
-
 ## Limitations
 
 Scanned PDFs require text extraction before upload. Native PDF reading order and table layout depend on the embedded text. The small local model can miss facts, abstain with relevant evidence, or time out. The synthetic evaluation measures reproducible behavior on labeled fixtures and does not estimate production accuracy. Web results vary with provider availability and indexing.
@@ -142,8 +136,6 @@ The Git branch `codex/advanced-version` and tag `knowledgeops-advanced-checkpoin
 
 With the native app running on port 5173, run `npm --prefix frontend test` using Google Chrome. The browser check covers account registration and sign-in, mobile navigation, private batch upload, cited answers, persistent chat, preview, deletion and sign-out. Run `venv/bin/python -m eval.core_check` for fixture-based ingestion and authorization checks across all six supported formats. The remaining core backend checks are listed in the [CI workflow](.github/workflows/offline-check.yml). The Compose smoke test verified the built frontend, API health, registration and logout through the proxy, and a general-knowledge answer from host Ollama.
 
-## Technical interview
-
-> I built a private document assistant that routes each question to general knowledge, local evidence, or an opt-in web search. The document route combines FAISS semantic search with BM25 keyword matching using reciprocal rank fusion, then reranks when needed. If the evidence is weak, the graph can rewrite the query and retry within a budget. The answer stage verifies claims and citations against the selected passages. I evaluated retrieval separately from routing so each number has a clear denominator.
+## Acknowledgments
 
 The three-path design was inspired by [Adaptive-Rag](https://github.com/dhruvsinghal09/Adaptive-Rag). KnowledgeOps uses its existing FastAPI, SQLite, FAISS, LangGraph and React implementation.
